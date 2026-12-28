@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot dog school</title>
+<meta name="claude:search" content="A computing game for young children, led by a friendly robot dog on a sunny yellow ground. Eleven short missions in four topics teach If-Then rules, coding blocks, training an AI, sorting routines and habitats, private information and fair AI, with a read-aloud voice, stars a free-play dog playground, a drawing board with colours and stamps, and a final quiz. A grown-ups section matches each mission to its school skill. Similar to Code.org or ScratchJr activities.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf33,#0f3639);--ink:light-dark(#1b2b2d,#fff5d6);--card:light-dark(#fff,#1a4b4f);--soft:light-dark(#fff0b8,#245c60);--line:light-dark(#1b2b2d,#7fb5b3);--hill:light-dark(#f7a823,#0a2729);--red:#d93a26;--teal:light-dark(#0b7476,#7be0d6);--good:light-dark(#cdf3dc,#17603c);--bad:light-dark(#ffdcd3,#7a2a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:auto;padding:0 max(16px,4vw)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:800}h2{font-size:clamp(25px,4.5vw,34px);line-height:1.15;font-weight:800}h3{font-size:19px;line-height:1.2;font-weight:700}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:8px 16px;min-height:48px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--red);color:#fff;border-color:var(--red);font-size:20px;padding:8px 24px}
+.on{background:var(--soft);box-shadow:inset 0 0 0 3px var(--teal)}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center;padding-bottom:0}
+.hero p{margin:12px 0 18px;max-width:34ch}.hero svg{display:block;width:100%;height:auto}
+.hill{background:var(--hill);padding-block:30px 44px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.map button{display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;align-content:start}
+.pic{font-size:44px;line-height:1.15}.stars{color:var(--teal);letter-spacing:2px;font-size:20px;line-height:1}
+.sch{font-size:15px;line-height:1.3;font-weight:500}.sch b{font-weight:700}.map .stars{align-self:end;margin-top:4px}.topic{margin-top:26px}.topic:first-child{margin-top:0}.topic p{max-width:60ch}
+.tnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+dialog{border:0;padding:16px;width:min(900px,100vw);max-width:100vw;max-height:100dvh;margin:auto;border-radius:20px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0a2729cc}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px}#idea{font-weight:700;margin:6px 0 10px}
+canvas{display:block;width:100%;max-width:calc(56dvh*1.47);margin:auto;height:auto;background:#fff;border:2.5px solid var(--line);border-radius:14px;touch-action:none;cursor:crosshair}
+.tools{margin-top:10px;gap:8px}.sw{width:48px;padding:0;border-radius:50%}.sw.on{background:var(--c);box-shadow:0 0 0 3px var(--card),0 0 0 7px var(--teal)}.stamp{font-size:26px;padding:4px 10px}
+.map .quiz{background:var(--red);border-color:var(--red);color:#fff}.map .quiz .stars{color:#fff;letter-spacing:0;font-size:16px}
+.adult{padding-block:40px 60px}.adult>p{max-width:66ch;margin:8px 0 16px}
+.adult li{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}.adult ol{list-style:none;padding:0;margin:0;columns:2;column-gap:12px}.adult li{break-inside:avoid;font-size:16px}
+.stage{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,32px);margin:16px 0}
+.teach{font-size:20px;max-width:56ch;margin:8px 0 16px}.task{font-weight:700;font-size:21px;line-height:1.3;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}.row.l{justify-content:flex-start}
+.big{display:grid;justify-items:center;text-align:center;background:var(--soft);border-radius:20px;padding:18px;margin-bottom:14px;font-weight:700;font-size:21px;line-height:1.25}.big .pic{font-size:78px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.bins button{font-size:18px;padding:14px 8px;line-height:1.2}
+.fb{border-radius:14px;padding:10px 16px;margin-top:14px;font-weight:700;min-height:48px}.fb:empty{visibility:hidden}.fb.g{background:var(--good)}.fb.b{background:var(--bad)}
+.tile{display:grid;justify-items:center;width:128px;font-size:16px;line-height:1.2;padding:10px 6px;align-content:start}
+.slots{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.slot{border:2.5px dashed var(--line);border-radius:14px;min-width:88px;min-height:88px;display:grid;place-items:center;text-align:center;font-size:15px;padding:4px;line-height:1.15}
+.rule{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--soft);border-radius:16px;padding:12px;margin-bottom:10px;font-weight:700}
+.kw{background:var(--teal);color:light-dark(#fff,#0f3639);border-radius:9px;padding:2px 12px}
+.scene{border-radius:20px;overflow:hidden;background:light-dark(#bfe9ec,#0a2729);margin-bottom:14px;transition:background .3s}.scene.night{background:#17254a}.scene svg{display:block;width:100%;max-height:260px}
+.scene button.pat{all:unset;display:block;width:100%;cursor:pointer}.scene button.pat:focus-visible{outline:4px solid var(--red);outline-offset:-4px}
+.script{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2.5px solid transparent;border-radius:18px;background:var(--soft);padding:10px;margin-bottom:10px}.script.pick{border-color:var(--teal)}.ev{background:#ffcf33;color:#1b2b2d;border-color:#1b2b2d}.script .now{background:var(--red);color:#fff}.script span{font-size:16px}
+.bar{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.votes{display:grid;gap:10px;margin-bottom:14px}.vote{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700}
+.vote .bar{height:26px}.vote button{padding:4px 14px}
+.grid{display:grid;gap:4px;max-width:380px;margin:0 auto 14px}.cell{aspect-ratio:1;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:clamp(26px,8vw,40px);line-height:1}.cell.dog{background:var(--teal)}
+.box{flex:1 1 220px;border:2.5px solid var(--line);border-radius:18px;padding:10px;min-height:130px}.fruit{padding:4px;min-width:64px}.fruit svg,.big .fr{display:block;width:52px;height:52px}.big .fr{width:96px;height:96px}
+.legs,.tail,.head,.whole{transform-box:fill-box}.tail{transform-origin:100% 100%}.wag .tail{animation:wag .25s 6 alternate}.walk .whole{animation:walk 1.8s ease-in-out}.sit .hop{transform:translateY(12px)}.sit .legs{transform:scaleY(.55);transform-origin:50% 0}.jump .hop{animation:jump .5s 2}.turn{transform-box:fill-box;transform-origin:50% 50%}.spin .turn{animation:spin 1s ease-in-out}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes wag{to{transform:rotate(28deg)}}@keyframes walk{50%{transform:translateX(110px)}}@keyframes jump{50%{transform:translateY(-34px)}}
+@media(max-width:640px){header{flex-wrap:wrap}dialog{height:100dvh;border-radius:0}.sw{width:44px;min-height:44px}.hero{grid-template-columns:minmax(0,1fr)}.adult ol{columns:1}.map{grid-template-columns:minmax(0,1fr)}.tile{width:calc(50% - 5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap"><header><button id="home">All missions</button><span class="row"><button id="draw">Draw</button><button id="voice" aria-pressed="true">Voice on</button></span></header></div>
+<main id="app"></main>
+<dialog id="board" aria-label="Drawing board"><div class="dhead"><h2>Drawing board</h2><button id="dclose">Close</button></div>
+<p id="idea" aria-live="polite">Draw anything you like!</p>
+<canvas id="cv" width="1000" height="680" aria-label="Drawing paper"></canvas>
+<div class="row l tools" id="cols" role="group" aria-label="Colours"></div>
+<div class="row l tools" id="sizes" role="group" aria-label="Pen"></div>
+<div class="row l tools" id="stamps" role="group" aria-label="Stamps"></div>
+<div class="row l tools"><button id="dundo">Undo</button><button id="dclear">New paper</button><button id="didea">Give me an idea</button><button id="dsave" class="go">Save picture</button></div>
+<p id="dmsg" aria-live="polite"></p></dialog>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const app=$('#app'),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let S={stars:{},quiz:null,voice:true};
+try{S={...S,...JSON.parse(localStorage.getItem('rds1')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('rds1',JSON.stringify(S))}catch(e){}};
+const say=t=>{try{speechSynthesis.cancel();if(!S.voice)return;const u=new SpeechSynthesisUtterance(t);u.rate=.88;u.lang='en-GB';speechSynthesis.speak(u)}catch(e){}};
+
+const dog=(o={})=>`<svg viewBox="0 0 420 230" role="img" aria-label="Robot dog"><ellipse cx="190" cy="212" rx="135" ry="10" fill="#1b2b2d" opacity=".18"/><g class="whole"><g class="turn"><g class="hop">
+<path class="tail" d="M88 112Q58 96 62 62" fill="none" stroke="#0b5f61" stroke-width="13" stroke-linecap="round"/>
+<g class="legs" fill="#0b5f61"><rect x="104" y="150" width="26" height="58" rx="11"/><rect x="142" y="150" width="26" height="58" rx="11"/><rect x="212" y="150" width="26" height="58" rx="11"/><rect x="250" y="150" width="26" height="58" rx="11"/></g>
+<rect x="84" y="90" width="196" height="82" rx="34" fill="#19a3a3"/><path d="M84 134h196v4a34 34 0 0 1-34 34H118a34 34 0 0 1-34-34z" fill="#0e8587"/><circle cx="150" cy="122" r="15" fill="#ffcf33"/><circle cx="150" cy="122" r="6" fill="#d93a26"/><path d="M185 112h46M185 126h32" stroke="#bff3ec" stroke-width="7" stroke-linecap="round"/>
+<g class="head"><path d="M286 36V14" stroke="#0b5f61" stroke-width="6"/><circle cx="286" cy="12" r="9" fill="#d93a26"/>
+<rect x="228" y="34" width="118" height="92" rx="30" fill="#24b8b5"/><path d="M228 52q-30 4-24 56 20 6 34-20z" fill="#0b5f61"/><rect x="326" y="78" width="50" height="38" rx="17" fill="#8fe6dc"/><ellipse cx="368" cy="86" rx="11" ry="9" fill="#1b2b2d"/><path d="M334 106q14 8 28 0" stroke="#1b2b2d" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="252" y="54" width="72" height="36" rx="16" fill="#123b3d"/><circle cx="273" cy="72" r="${o.glow?11:8}" fill="${o.glow?'#ffe45c':'#fff'}"/><circle cx="304" cy="72" r="${o.glow?11:8}" fill="${o.glow?'#ffe45c':'#fff'}"/><path d="M232 126h84" stroke="#d93a26" stroke-width="12" stroke-linecap="round"/></g></g></g></g>
+${o.glow?'<path d="M330 60l88-34v96z" fill="#ffe45c" opacity=".45"/>':''}${o.say?`<rect x="60" y="4" width="130" height="46" rx="18" fill="#fff"/><path d="M178 40l28 14-40-6z" fill="#fff"/><text x="125" y="36" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="25" fill="#1b2b2d">${o.say}</text>`:''}</svg>`;
+
+const APPLE=(c)=>`<svg class="fr" viewBox="0 0 60 60"><path d="M30 18C18 8 5 18 8 34c3 16 14 22 22 18 8 4 19-2 22-18 3-16-10-26-22-16z" fill="${c}"/><path d="M30 18q0-9 6-13" stroke="#5a3216" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M16 26q-3 6 0 12" stroke="#fff" stroke-width="4" opacity=".6" fill="none" stroke-linecap="round"/></svg>`;
+const BANANA=(c)=>`<svg class="fr" viewBox="0 0 60 60"><path d="M12 8q-2 36 40 38-6 12-24 8Q2 46 6 10z" fill="${c}"/><path d="M6 10l6-3" stroke="#5a3216" stroke-width="6" stroke-linecap="round"/><path d="M11 24q6 22 30 26" stroke="#9c6a00" stroke-width="2.5" fill="none"/></svg>`;
+
+/* mission data: p = school's point, say = what the child should be able to say */
+const M=[
+{t:'Pat the robot dog',pic:'🐕',p:"Programs a Robot Dog in Code.org to move when 'sensed' (simulated touch)",teach:'A robot does nothing until we give it a program. A sensor tells it something happened, like a touch.',say:'When I touch the dog, it moves.',ask:'What does the touch sensor tell the dog?',link:['Sprite Lab','https://studio.code.org/projects/spritelab'],stages:[
+ {k:'prog',task:'Make the dog walk when you touch it.',goal:{touch:['walk']}},{k:'prog',task:'When you touch the dog, it barks, then sits.',goal:{touch:['bark','sit']}},{k:'prog',task:'Write two programs! Touch makes the dog walk. Clap makes it wag its tail.',goal:{touch:['walk'],clap:['wag']}},{k:'prog',task:'Touch and clap together makes the dog jump, then spin.',goal:{both:['jump','spin']}},{k:'prog',task:'A long trick! When you clap, the dog barks, jumps, spins, wags its tail, then sits.',goal:{clap:['bark','jump','spin','wag','sit']}}]},
+{t:'Find the bone',pic:'🦴',p:'Uses basic coding blocks in visual programming platform (code.org)',teach:'Code is a list of steps. The computer follows the steps in order, one by one.',say:'Code runs in order. Repeat does the same step again.',ask:'Which step was wrong? How did you fix it?',link:['Pre-reader Express','https://studio.code.org/courses/pre-express-2025/units/1'],stages:[
+ {k:'maze',task:'Take the dog to the bone.',map:['.....','D..B.','.....'],b:'RLUD'},{k:'maze',task:'Go around the puddle to reach the bone.',map:['.....','.D~B.','.....'],b:'RLUD'},{k:'maze',task:'Use only 1 block! Repeat does a step 4 times.',map:['.....','D...B','.....'],b:'RLUDr',max:1},{k:'maze',task:'Now use only 2 blocks.',map:['D....','~~~~.','~~~~.','~~~~.','~~~~B'],b:'RLUDrd',max:2}]},
+{t:'Light and sound',pic:'💡',p:'Programs Code.org sprite to respond to light and sound simulations using basic AI logic (If-Then)',teach:'The dog can sense light and sound. If it senses something, then it does something. Else, it does the other thing.',say:'If it is dark, then the eyes glow, else the eyes stay off.',ask:'What will the dog do if it is dark and loud?',link:['Sprite Lab','https://studio.code.org/projects/spritelab'],stages:[{k:'sense',task:'Fix the rules. The eyes should glow in the dark. The dog should jump at a loud sound.'}]},
+{t:'What is it?',pic:'❓',p:'Applies If–Then–Else logic by helping an AI decide what an object is',teach:'A computer can ask a yes or no question to find out what something is. If yes, then it is one thing. Else, it is the other.',say:'If it is round, then it is a ball, else it is a book.',ask:'Which question would help tell a cat from a bird?',link:null,stages:[
+ {k:'ite',a:['⚽','ball'],b:['📕','book'],q:['Is it round?','Is it nice?','Is it in a house?']},{k:'ite',a:['🐦','bird'],b:['🐟','fish'],q:['Is it alive?','Does it have wings?','Is it small?']},{k:'ite',a:['🍦','ice cream'],b:['🍲','hot soup'],q:['Can you eat it?','Do you like it?','Is it cold?']},{k:'ite',a:['🚲','bicycle'],b:['🚗','car'],q:['Does it have two wheels?','Can you ride in it?','Is it on the road?']}]},
+{t:'Animal homes',pic:'🐪',p:'Uses simple If–Then logic to classify habitats in a Code.org activity',teach:'A habitat is the place where an animal lives. We can use clues and If–Then rules to find the right home.',say:'If it has fins, then it lives in water.',ask:'What clue tells you a camel lives in the desert?',link:null,stages:[{k:'hab',task:'Tap each home until the rule is right. Then send the animals home.'}]},
+{t:'Morning or evening',pic:'🌅',p:'Sorts and sequences icons/pictures based on daily routine time (morning/evening)',teach:'Sorting means putting things in groups. A sequence means putting things in the right order.',say:'First I wake up, next I wash, then I eat breakfast, last I go to school.',ask:'What do you do first? What do you do last?',link:null,stages:[
+ {k:'sort',task:'Is this morning or evening?',bins:['🌅 Morning','🌙 Evening'],items:[['⏰','Wake up',0,'We wake up in the morning.'],['🍳','Eat breakfast',0,'Breakfast is the morning meal.'],['🚌','Ride to school',0,'School starts in the morning.'],['🌇','The sun goes down',1,'The sun goes down in the evening.'],['🍛','Eat dinner',1,'Dinner is the evening meal.'],['😴','Fall asleep for the night',1,'We go to sleep after evening comes.']]},
+ {k:'seq',task:'Tap the morning pictures in order. What is first?',items:[['⏰','Wake up'],['🧼','Wash your face'],['🍳','Eat breakfast'],['🚌','Ride to school']]},{k:'seq',task:'Tap the evening pictures in order. What is first?',items:[['🌇','The sun goes down'],['🍛','Eat dinner'],['📖','Hear a bedtime story'],['😴','Fall asleep']]}]},
+{t:'Teach the machine',pic:'🍎',p:'Trains an AI model using Teachable Machine with two visual classes',teach:'AI learns from examples. We show it many pictures and tell it the name. Each group of pictures is called a class.',say:'I made two classes. The AI learned from my examples.',ask:'Why did the machine get the yellow apple wrong?',link:['Teachable Machine','https://teachablemachine.withgoogle.com/train/image'],stages:[{k:'train'}]},
+{t:'The fruit shop',pic:'🥭',p:'Shows awareness of how data impacts outcomes',teach:'Data means information, like numbers or votes. When the data changes, the answer can change too.',say:'If the data changes, the answer changes. Wrong data gives a wrong answer.',ask:'What happens if somebody types the wrong number?',link:['AI for Oceans','https://studio.code.org/courses/oceans/units/1/lessons/1/levels/1'],stages:[{k:'votes'}]},
+{t:'Private or okay to share',pic:'🔒',p:'Classifies personal data as public or private using an interactive digital module',teach:'Private things can help a stranger find you or get into your things. Keep them safe. Public things are okay to share.',say:'My password is private. My favourite colour is okay to share.',ask:'A game asks for your address. What do you do?',link:null,stages:[{k:'sort',task:'Is it private, or okay to share?',bins:['🔒 Private','📢 Okay to share'],items:[['🔑','Your password',0,'Only you and your parents should know your password.'],['🏠','Your home address',0,'Your address tells strangers where you live.'],['📱','Your parents’ phone number',0,'Ask a parent before giving a phone number.'],['🏫','The name of your school',0,'It tells strangers where to find you.'],['🎂','Your full birthday',0,'Your full birthday is personal, so keep it private.'],['🎨','Your favourite colour',1,'Nobody can find you from a colour.'],['🦁','Your favourite animal',1,'This is safe and fun to share.'],['⚽','A sport you like',1,'Many children like the same sport, so it is safe.']]}]},
+{t:'Computer room rules',pic:'💻',p:'Recognises expected behaviours in a shared technology environment',teach:'At school, many children share the computers. We look after them and we are kind to each other.',say:'I take turns, I am gentle, and I ask for help.',ask:'What do you do if the computer stops working?',link:null,stages:[{k:'sort',task:'Is this a good choice in the computer room?',bins:['👍 Good choice','👎 Not a good choice'],items:[['🤝','Taking turns',0,'Taking turns is fair to everyone.'],['🥤','Drinking juice next to the keyboard',1,'A spill can break the computer.'],['🙋','Asking the teacher when something goes wrong',0,'A teacher can help you fix it.'],['🔨','Banging the keys hard',1,'Computers need gentle hands.'],['🗑️','Deleting a friend’s work',1,'It belongs to your friend. Leave it alone.'],['🚪','Logging out when you finish',0,'Logging out keeps your work safe.'],['🧼','Using clean hands',0,'Clean hands keep the computer clean.'],['👀','Watching a friend type a password',1,'Look away. Passwords are private.']]}]},
+{t:'Is the AI fair?',pic:'⚖️',p:'Recognises ethical concerns in AI (e.g., harm to nature, decision fairness)',teach:'AI can help people, but it can also make bad choices. People must check that AI is fair and does not hurt nature.',say:'AI should be fair to everyone and should not hurt nature.',ask:'Who should check what the AI decides?',link:['AI for Oceans','https://studio.code.org/courses/oceans/units/1/lessons/1/levels/1'],stages:[{k:'sort',task:'What do you think about this AI?',bins:['😊 Kind and fair','😟 Not fair','🌳 Hurts nature'],items:[['🐢','It finds plastic in the sea so people can pick it up',0,'It helps the sea animals.'],['🏏','It picks only tall children for the team',1,'Everyone should get a fair chance.'],['🌲','It says: cut down all the trees to build a road',2,'Animals and people need trees.'],['👩‍⚕️','It helps a doctor, and the doctor checks the answer',0,'A person is checking, so it is safer.'],['🗣️','It understands only some children’s voices',1,'It should learn from all kinds of voices.'],['🏭','It tells a factory to put dirty water in the river',2,'Dirty water hurts fish and plants.'],['🎁','It gives prizes only to children with new shoes',1,'Shoes should not decide who wins.']]}]}
+];
+
+/* quiz: two questions per mission; first option is right */
+const Q=[
+[['The dog should walk when touched. Which block starts the program?','When touched','When clapped','Sit'],['What tells a robot that somebody touched it?','A sensor','A shoe','A picture']],
+[['The dog must walk 4 steps. Which one block does it all?','Repeat 4 times','Turn','Stop'],['How does a computer follow code?','In order, step by step','Any way it likes','From the end']],
+[['If it is dark, then the lamp turns on, else it turns off. It is sunny. What happens?','The lamp is off','The lamp is on','The lamp jumps'],['If there is a loud sound, then the dog jumps. You clap loudly. What happens?','The dog jumps','Nothing','The dog sleeps']],
+[['Which question helps tell a ball from a book?','Is it round?','Do you like it?','Is it in a house?'],['If it has wings, then it is a bird, else it is a fish. It has no wings. What is it?','A fish','A bird','A book']],
+[['If it has fins, then it lives in…','Water','The desert','A tree'],['Which clue fits a snowy home?','Thick white fur','A hump','Fins']],
+[['Which one happens in the evening?','The sun goes down','Eating breakfast','Riding to school'],['What comes first?','Wake up','Eat breakfast','Ride to school']],
+[['How does an AI learn what an apple looks like?','From many examples','By eating one','By sleeping'],['You want AI to know cats and dogs. How many classes do you need?','Two','None','Ten']],
+[['Mango has 6 votes and apple has 2. What will the shop buy?','Mango','Apple','Nothing'],['Somebody types the wrong number. What can happen?','The answer can be wrong','Nothing at all','The computer sings']],
+[['Which one is private?','Your password','Your favourite colour','A sport you like'],['A game asks for your address. What do you do?','Ask a parent first','Type it in','Tell everyone']],
+[['Someone else is using the computer. What do you do?','Wait for your turn','Push them','Switch it off'],['The computer stops working. What do you do?','Tell the teacher','Hit it','Hide']],
+[['An AI picks only tall children for a game. Is that fair?','No, everyone needs a chance','Yes, always','Only on Mondays'],['An AI says to cut down all the trees. What is wrong?','It hurts nature','It is too quiet','Nothing']]
+];
+
+/* topics group the missions; numbers are positions in M, which saved stars use, so never reorder M */
+const TOPICS=[
+{t:'Coding',d:'Give the dog steps, and put things in the right order.',m:[0,1,5],pg:1,draw:['Draw the robot dog doing a trick.','Draw a path from the dog to the bone. Use arrows!','Draw 3 things you do in the morning, in order.']},
+{t:'If–Then rules',d:'If this happens, then do that. Else, do something different.',m:[2,3,4],draw:['Draw an animal in its home. What clue tells you where it lives?','If it rains, then I need… Draw it!','Draw the dog in the dark. What do its eyes do?']},
+{t:'AI and data',d:'See how computers learn from pictures and numbers.',m:[6,7,10],draw:['Draw 3 apples that all look different.','Draw a robot that helps the sea animals.','Ask 5 people their favourite fruit. Draw a bar for each fruit.']},
+{t:'Safe and kind',d:'Keep private things safe, and look after computers.',m:[8,9],draw:['Draw a poster: Keep your password secret!','Draw two friends taking turns on a computer.']}];
+const ORDER=TOPICS.flatMap(t=>t.m);
+let mistakes=0;
+const fb=(el,m,ok)=>{const f=$('.fb',el);f.className='fb '+(ok?'g':'b');f.textContent=m;say(m)};
+const miss=(el,m)=>{mistakes++;fb(el,m,false)};
+const next=(el,done,m)=>{fb(el,m,true);const b=document.createElement('button');b.className='go';b.textContent='Next';b.style.marginTop='12px';b.onclick=done;el.append(b);b.focus();$$('button',el).forEach(x=>{if(x!==b)x.disabled=true})};
+const FB='<div class="fb" aria-live="polite"></div>';
+const task=t=>`<p class="task">${t}</p>`;
+
+const E={
+sort(s,el,done){let q=shuf(s.items);const n=q.length;
+ const draw=()=>{const i=q[0];el.innerHTML=task(s.task)+`<div class="big"><span class="pic">${i[0]}</span>${i[1]}</div><div class="bins">${s.bins.map((b,k)=>`<button data-k="${k}">${b}</button>`).join('')}</div><p style="margin-top:10px">${n-q.length} of ${n} done</p>`+FB;
+  $$('.bins button',el).forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===i[2];q.shift();if(!ok)q.push(i);
+   $$('.bins button',el).forEach(x=>x.disabled=true);
+   if(ok&&!q.length)return next(el,done,'Yes! '+i[3]);
+   ok?fb(el,'Yes! '+i[3],true):miss(el,'Not quite. '+i[3]+' We will see it again.');
+   const c=document.createElement('button');c.className='go';c.style.marginTop='12px';c.textContent='Next picture';c.onclick=()=>{draw();say(q[0][1]);$('.bins button',el).focus()};el.append(c);c.focus()})};draw()},
+seq(s,el,done){const mix=shuf(s.items.map((_,i)=>i));let at=0;
+ el.innerHTML=task(s.task)+`<div class="slots">${s.items.map((_,i)=>`<div class="slot">${i+1}</div>`).join('')}</div><div class="row">${mix.map(i=>`<button class="tile" data-i="${i}"><span class="pic">${s.items[i][0]}</span>${s.items[i][1]}</button>`).join('')}</div>`+FB;
+ $$('.tile',el).forEach(b=>b.onclick=()=>{if(+b.dataset.i!==at)return miss(el,at?`That comes later. What happens after “${s.items[at-1][1]}”?`:'That comes later. What happens first?');
+  $$('.slot',el)[at].innerHTML=`<span class="pic">${s.items[at][0]}</span>`;b.style.visibility='hidden';at++;at===s.items.length?next(el,done,'Perfect order! That is a sequence.'):fb(el,'Yes! What is next?',true)})},
+prog(s,el,done){
+ const ev={touch:'When touched',clap:'When clapped',both:'When touched and clapped together'},ac={walk:'Walk',bark:'Bark',sit:'Sit',jump:'Jump',spin:'Spin',wag:'Wag tail',glow:'Glow eyes'},MAX=10;
+ const free=!s.goal,P={touch:[],clap:[],both:[]},tested=new Set();if(free)for(const k in P)P[k]=(S.play?.[k]||[]).filter(x=>ac[x]).slice(0,MAX);
+ let cur='touch',busy=false;
+ el.innerHTML=task(s.task)+`<div class="scene">${dog()}</div><div class="row l" style="margin-bottom:16px"><button class="go" data-t="touch">Touch</button><button class="go" data-t="clap">Clap</button><button class="go" data-t="both">Touch + clap</button></div><p>1. Tap a yellow block to pick a program. 2. Tap actions to add steps.</p><div class="row l tray" style="margin:8px 0 14px">${Object.entries(ac).map(([k,v])=>`<button data-a="${k}">+ ${v}</button>`).join('')}</div><div class="progs"></div>`+FB;
+ const draw=(i=-1,run=[])=>{$('.progs',el).innerHTML=Object.keys(P).map(k=>`<div class="script ${k===cur?'pick':''}"><button class="ev" data-e="${k}" aria-pressed="${k===cur}">${ev[k]}</button>${P[k].map((x,j)=>`<button data-k="${k}" data-j="${j}" class="${run.includes(k)&&j===i?'now':''}" aria-label="Remove step ${j+1}: ${ac[x]}">${j+1}. ${ac[x]}</button>`).join('')||`<span>${k===cur?'Add steps here':'No steps yet'}</span>`}${P[k].length>1?`<button data-c="${k}">Clear</button>`:''}</div>`).join('')+'<p>Tap a step to remove it.</p>';
+  $$('[data-e]',el).forEach(b=>b.onclick=()=>{if(busy)return;cur=b.dataset.e;draw();say(ev[cur]);$(`[data-e="${cur}"]`,el).focus()});
+  $$('[data-j]',el).forEach(b=>b.onclick=()=>{if(busy)return;cur=b.dataset.k;P[cur].splice(+b.dataset.j,1);changed()});
+  $$('[data-c]',el).forEach(b=>b.onclick=()=>{if(busy)return;cur=b.dataset.c;P[cur]=[];changed()})};
+ const changed=()=>{tested.clear();if(free){S.play=P;save()}draw()};draw();
+ $$('[data-a]',el).forEach(b=>b.onclick=()=>{if(busy)return;if(P[cur].length>=MAX)return fb(el,`That program is full. It has ${MAX} steps.`,false);P[cur].push(b.dataset.a);changed()});
+ $$('[data-t]',el).forEach(b=>b.onclick=async()=>{if(busy)return;const t=b.dataset.t;
+  /* together: its own program first; if it is empty, the touch and clap programs run side by side */
+  const run=(t==='both'&&!P.both.length?['touch','clap']:[t]).filter(k=>P[k].length);
+  if(!run.length)return fb(el,`The dog has no steps for: ${ev[t]}. Pick that yellow block and add an action.`,false);
+  busy=true;const sc=$('.scene',el),n=Math.max(...run.map(k=>P[k].length));
+  for(let i=0;i<n;i++){const now=run.map(k=>P[k][i]).filter(Boolean);draw(i,run);sc.className='scene';sc.innerHTML=dog({say:now.includes('bark')?'Woof!':'',glow:now.includes('glow')});void sc.offsetWidth;sc.classList.add(...now);await wait(now.includes('walk')?1800:1100);if(!el.isConnected)return}
+  busy=false;draw();
+  if(free)return fb(el,run.length>1?'Both programs ran at the same time!':'The dog did '+n+(n>1?' steps, in order.':' step.'),true);
+  const G=s.goal;if(!G[t])return fb(el,'The dog did it! Now read the job again. Which button should you use?',false);
+  if(P[t].join()!==G[t].join()){tested.delete(t);return miss(el,'The dog did what your blocks say. Read the job again and fix the steps.')}
+  tested.add(t);const left=Object.keys(G).find(k=>!tested.has(k));
+  left?fb(el,`That one works! Now test the other program: ${ev[left]}.`,true):next(el,done,'It works! You programmed the dog.')})},
+maze(s,el,done){const W=s.map[0].length,H=s.map.length,name={R:'Right',L:'Left',U:'Up',D:'Down',r:'Repeat 4: Right',d:'Repeat 4: Down'},ar={R:'→',L:'←',U:'↑',D:'↓',r:'4 × →',d:'4 × ↓'};let P=[],busy=false,sx,sy;
+ s.map.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='D')sx=x,sy=y}));
+ const max=s.max||8;
+ el.innerHTML=task(s.task)+`<div class="grid" style="grid-template-columns:repeat(${W},minmax(0,1fr))"></div><p>Your code (tap a block to remove it):</p><div class="row l code" style="margin:6px 0 14px;min-height:52px"></div><div class="row l tray">${[...s.b].map(b=>`<button data-b="${b}" aria-label="${name[b]}" style="font-size:22px">${ar[b]}</button>`).join('')}<button class="go">Run</button></div>`+FB;
+ const grid=(x,y)=>$('.grid',el).innerHTML=s.map.map((r,j)=>[...r].map((c,i)=>{const h=i===x&&j===y;return `<div class="cell ${h?'dog':''}">${h?'🐕':c==='B'?'🦴':c==='~'?'💧':''}</div>`}).join('')).join('');
+ const code=k=>{$('.code',el).innerHTML=P.map((b,i)=>`<button data-i="${i}" class="${k===i?'on':''}" aria-label="Remove ${name[b]}">${ar[b]}</button>`).join('')||'<span>No blocks yet</span>';$$('.code button',el).forEach(b=>b.onclick=()=>{if(!busy){P.splice(+b.dataset.i,1);code()}})};
+ grid(sx,sy);code();
+ $$('[data-b]',el).forEach(b=>b.onclick=()=>{if(busy)return;if(P.length>=max)return fb(el,`You can use only ${max} block${max>1?'s':''}. Tap one in your code to remove it.`,false);P.push(b.dataset.b);code()});
+ $('.go',el).onclick=async()=>{if(busy)return;if(!P.length)return fb(el,'Add some blocks first.',false);busy=true;let x=sx,y=sy,bad='';grid(x,y);
+  out:for(let i=0;i<P.length;i++){code(i);const u=P[i].toUpperCase(),n=P[i]===u?1:4;for(let k=0;k<n;k++){await wait(380);if(!el.isConnected)return;const nx=x+(u==='R')-(u==='L'),ny=y+(u==='D')-(u==='U');if(nx<0||ny<0||nx>=W||ny>=H){bad='Oops, that goes off the path.';break out}if(s.map[ny][nx]==='~'){bad='Splash! The dog walked into the water.';break out}x=nx;y=ny;grid(x,y)}}
+  await wait(250);busy=false;if(!el.isConnected)return;code();
+  if(!bad&&s.map[y][x]==='B')next(el,done,'The dog got the bone! Great code.');else{miss(el,(bad||'The dog did not stop on the bone.')+' Fix your blocks and run again.');await wait(900);if(el.isConnected&&!busy)grid(sx,sy)}}},
+sense(s,el,done){const L=['stay off','glow'],N=['sit still','jump'];let r=[0,1,1,0],dark=false,loud=false,seen=new Set();
+ el.innerHTML=task(s.task)+`<div class="scene"></div><div class="rule"><span class="kw">If</span>it is dark<span class="kw">then</span>eyes <button data-r="0"></button><span class="kw">else</span>eyes <button data-r="1"></button></div><div class="rule"><span class="kw">If</span>it is loud<span class="kw">then</span><button data-r="2"></button><span class="kw">else</span><button data-r="3"></button></div><p>Test it. Change the light and the sound:</p><div class="row l" style="margin:8px 0"><button id="lt"></button><button id="sd"></button><button class="go">Check my rules</button></div>`+FB;
+ const draw=()=>{$$('[data-r]',el).forEach((b,i)=>b.textContent=(i<2?L:N)[r[i]]);$('#lt').textContent=dark?'It is dark':'It is light';$('#sd').textContent=loud?'It is loud':'It is quiet';const sc=$('.scene',el);sc.innerHTML=dog({glow:r[dark?0:1],say:loud?'Boom!':''});sc.className='scene'+(dark?' night':'')+(r[loud?2:3]?' jump':'')};draw();
+ $$('[data-r]',el).forEach((b,i)=>b.onclick=()=>{r[i]^=1;seen.clear();draw()});
+ const ran=()=>{seen.add(''+dark+loud);draw()};$('#lt').onclick=()=>{dark=!dark;ran()};$('#sd').onclick=()=>{loud=!loud;ran()};
+ $('.go',el).onclick=()=>{if(r.join()!=='1,0,1,0')return miss(el,r[0]!==1||r[1]!==0?'Look at the eyes rule. When should they glow?':'Look at the sound rule. When should the dog jump?');if(seen.size<2)return fb(el,'The rules look right. Now test them: change the light and the sound.',false);next(el,done,'Your rules work for light and for sound!')}},
+ite(s,el,done){let q=null,t=null;const qs=shuf(s.q),good={'Is it round?':1,'Does it have wings?':1,'Is it cold?':1,'Does it have two wheels?':1};
+ const T=`Help the computer tell a ${s.a[1]} from a ${s.b[1]}.`.replace(/a (ice cream|hot soup)/g,'$1');
+ el.innerHTML=task(T)+`<div class="row" style="margin-bottom:14px">${[s.a,s.b].map(o=>`<div class="tile"><span class="pic">${o[0]}</span>${o[1]}</div>`).join('')}</div><p>1. Pick the best question:</p><div class="row l" style="margin:6px 0 14px">${qs.map((x,i)=>`<button data-q="${i}">${x}</button>`).join('')}</div><p>2. If the answer is yes, what is it?</p><div class="row l" style="margin:6px 0 14px">${[s.a,s.b].map((o,i)=>`<button data-t="${i}">${o[0]} ${o[1]}</button>`).join('')}</div><div class="rule"></div><button class="go">Run the rule</button>`+FB;
+ const draw=()=>{$('.rule',el).innerHTML=`<span class="kw">If</span>${q||'…?'} Yes<span class="kw">then</span>${t==null?'…':[s.a,s.b][t][1]}<span class="kw">else</span>${t==null?'…':[s.b,s.a][t][1]}`;$$('[data-q]',el).forEach(b=>b.classList.toggle('on',qs[b.dataset.q]===q));$$('[data-t]',el).forEach(b=>b.classList.toggle('on',+b.dataset.t===t))};draw();
+ $$('[data-q]',el).forEach(b=>b.onclick=()=>{q=qs[b.dataset.q];say(q);draw()});$$('[data-t]',el).forEach(b=>b.onclick=()=>{t=+b.dataset.t;draw()});
+ $('.go',el).onclick=()=>{if(!q||t==null)return fb(el,'Pick a question and an answer first.',false);if(!good[q])return miss(el,'That question does not help. The answer could be the same for both.');t===0?next(el,done,`Yes! ${q} If yes, then ${s.a[1]}, else ${s.b[1]}.`):miss(el,`Oh no, the computer mixed them up. ${q} Which one gets a yes?`)}},
+hab(s,el,done){const H=['Tap to pick','🌊 Water','🏜️ Desert','🌴 Jungle','❄️ Snow'],R=[['it has fins',1],['it has a hump',2],['it swings in trees',3],['it has thick white fur',4]],A=[['🐟','Fish',0],['🐪','Camel',1],['🐒','Monkey',2],['🐻‍❄️','Polar bear',3],['🐬','Dolphin',0],['🐄','Cow',-1]];let r=[0,0,0,0];
+ el.innerHTML=task(s.task)+R.map((x,i)=>`<div class="rule"><span class="kw">If</span>${x[0]}<span class="kw">then</span><button data-i="${i}"></button></div>`).join('')+`<div class="rule"><span class="kw">Else</span>ask a person</div><button class="go">Send the animals home</button><div class="row out" style="margin-top:14px"></div>`+FB;
+ const draw=()=>$$('[data-i]',el).forEach((b,i)=>b.textContent=H[r[i]]);draw();
+ $$('[data-i]',el).forEach((b,i)=>b.onclick=()=>{r[i]=r[i]%4+1;draw();say(H[r[i]].replace(/^\S+ /,''))});
+ $('.go',el).onclick=()=>{if(r.includes(0))return fb(el,'Finish every rule first.',false);$('.out',el).innerHTML=A.map(a=>`<div class="tile"><span class="pic">${a[0]}</span>${a[1]}<b>${a[2]<0?'Ask a person':H[r[a[2]]]}</b></div>`).join('');const w=R.findIndex((x,i)=>r[i]!==x[1]);
+  w<0?next(el,done,'Everyone is home! No rule fits the cow, so the computer asks a person.'):miss(el,`Look where the animals went. Fix this rule: if ${R[w][0]}.`)}},
+train(s,el,done){const F=[['a','#d62f22',0],['b','#f6c21c',1],['a','#c22a35',.05],['b','#ffd23f',.95],['a','#e24a2c',.1],['b','#eab308',1]].map(([k,c,h])=>({k,h,svg:k==='a'?APPLE(c):BANANA(c),box:null}));let ph=0,sel=0;const NM={a:'Apple',b:'Banana'};
+ const set=shuf(F);
+ const guess=x=>{const d=k=>Math.min(...set.filter(f=>f.box===k).map(f=>Math.hypot(2*(f.h-x.h),(f.k==='a')-(x.k==='a')))),a=d('a')+.05,b=d('b')+.05;return Math.round(100*b/(a+b))};
+ const tests=()=>ph?[{k:'a',h:.98,svg:APPLE('#f5c518')}]:[{k:'a',h:.07,svg:APPLE('#cf2f2f')},{k:'b',h:.97,svg:BANANA('#f9cb2c')}];
+ const draw=(res='')=>{const left=set.filter(f=>!f.box);if(!left.includes(set[sel]))sel=set.indexOf(left[0]);
+  el.innerHTML=task(ph===2?'Teach it better. Add the yellow apples to a class, then train again.':'Put each picture in the right class. Then train the machine.')+`<div class="row l" style="margin-bottom:10px;min-height:66px">${left.map(f=>`<button class="fruit ${f===set[sel]?'on':''}" data-f="${set.indexOf(f)}" aria-label="Picture to teach">${f.svg}</button>`).join('')||'All pictures are in a class.'}</div>
+  <div class="row" style="align-items:stretch;margin-bottom:14px">${['a','b'].map(k=>`<div class="box"><button data-b="${k}" style="width:100%">Put in ${NM[k]}</button><div class="row l" style="margin-top:8px">${set.filter(f=>f.box===k).map(f=>`<button class="fruit" data-u="${set.indexOf(f)}" aria-label="Take out of ${NM[k]}">${f.svg}</button>`).join('')}</div></div>`).join('')}</div><button class="go">Train and test</button><div class="res">${res}</div>`+FB;
+  $$('[data-f]',el).forEach(b=>b.onclick=()=>{sel=+b.dataset.f;draw()});$$('[data-u]',el).forEach(b=>b.onclick=()=>{set[b.dataset.u].box=null;draw()});
+  $$('[data-b]',el).forEach(b=>b.onclick=()=>{if(set[sel]&&!set[sel].box){set[sel].box=b.dataset.b;draw()}});
+  $('.go',el).onclick=run};
+ const show=()=>'<div class="row" style="margin-top:14px;align-items:stretch">'+tests().map(x=>{const p=guess(x);return `<div class="big" style="flex:1 1 200px;margin:0">New picture${x.svg}<span>I think: ${p>50?'Apple':'Banana'}</span><div style="width:100%;font-size:16px;text-align:left">Apple ${p}%<div class="bar"><i style="width:${p}%"></i></div>Banana ${100-p}%<div class="bar"><i style="width:${100-p}%"></i></div></div></div>`}).join('')+'</div>';
+ const run=()=>{if(set.some(f=>!f.box))return fb(el,'Put every picture in a class first.',false);if(!['a','b'].every(k=>set.some(f=>f.box===k)))return fb(el,'Each class needs some pictures.',false);
+  const mixed=set.some(f=>f.box!==f.k);draw(show());
+  if(mixed)return miss(el,'Some pictures are in the wrong class, so the machine learned wrong. Tap a picture to take it out.');
+  if(ph===0){fb(el,'It learned! Now try a tricky picture.',true);const b=$('.go',el);b.textContent='Show a tricky picture';b.onclick=()=>{ph=1;draw(show());fb(el,'It said banana! It has only seen red apples. It needs more examples.',false);const c=$('.go',el);c.textContent='Get yellow apples';$$('.box button',el).forEach(x=>x.disabled=true);c.onclick=()=>{ph=2;['#f2c230','#ffd750'].forEach((q,i)=>set.push({k:'a',h:.96+i*.03,svg:APPLE(q),box:null}));draw()}}}
+  else next(el,done,'Now it knows yellow apples too! Better examples make better guesses.')};draw()},
+votes(s,el,done){const N=['🥭 Mango','🍎 Apple','🍌 Banana'];let v=[3,5,2],st=0;
+ const T=['Children voted for a fruit. The shop buys the fruit with the most votes. What will it buy?','Now change the data. Make the shop buy mango.','There are only 10 children, and each child votes once. One number is a mistake! Tap it.'];
+ const draw=()=>{const m=Math.max(...v),w=v.filter(x=>x===m).length>1?'Not sure. It is a tie!':N[v.indexOf(m)];
+  el.innerHTML=task(T[st])+`<div class="votes">${v.map((x,i)=>`<div class="vote"><span>${N[i]}</span><div class="bar"><i style="width:${Math.min(100,x*(st===2?1.1:10))}%"></i></div><span class="row">${st===1?`<button data-d="-1" data-i="${i}" aria-label="One less ${N[i]}">−</button>`:''}<b>${x}</b>${st===1?`<button data-d="1" data-i="${i}" aria-label="One more ${N[i]}">+</button>`:''}</span></div>`).join('')}</div>${st?`<div class="big">The shop will buy: ${w}</div>`:''}<div class="bins">${st===1?'<button class="go">Check</button>':N.map((n,i)=>`<button data-p="${i}">${n}${st===2?': '+v[i]:''}</button>`).join('')}</div>`+FB;
+  $$('[data-d]',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=b.dataset.d;v[i]=Math.max(0,Math.min(10,v[i]+ +d));draw();$(`[data-i="${i}"][data-d="${d}"]`,el).focus()});
+  $$('[data-p]',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.p;if(st===0)i===1?step('Yes! Apple has 5 votes, the most.'):miss(el,'Look for the longest bar.');else i===2?next(el,done,'You found it! Wrong data made the shop buy 90 bananas.'):miss(el,'That number could be true. Which number is much too big?')});
+  if(st===1)$('.go',el).onclick=()=>v[0]>v[1]&&v[0]>v[2]?step('You changed the data, so the answer changed!'):miss(el,'Mango needs the most votes. Tap plus or minus.')};
+ const step=m=>next(el,()=>{st++;if(st===2)v=[4,3,90];draw();say(T[st])},m);draw()}
+};
+
+const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const top0=()=>scrollTo(0,0);
+function home(){const nx=ORDER.find(i=>!S.stars[i]),all=nx===undefined,n=ORDER.filter(i=>S.stars[i]).length;
+ const tile=i=>`<button data-m="${i}"><span class="pic">${M[i].pic}</span><h3>${M[i].t}</h3><span class="sch"><b>School topic:</b> ${M[i].p}</span><span class="stars" aria-label="${S.stars[i]||0} of 3 stars">${star(S.stars[i]||0)}</span></button>`;
+ app.innerHTML=`<div class="wrap hero"><div><h1>Robot dog school</h1><p>${n?`You finished ${n} of 11 missions.`:'Help the robot dog learn. Play 11 missions and win stars.'}</p><button class="go" id="play">${all?'Take the quiz':n?'Next: '+M[nx].t:'Start the first mission'}</button></div><div class="${n?'wag':''}">${dog({say:'Hello!'})}</div></div>
+ <section class="hill"><div class="wrap"><div class="tnav">${TOPICS.map((t,k)=>`<button data-top="${k}">${t.t}</button>`).join('')}</div>${TOPICS.map((t,k)=>`<section class="topic" id="topic-${k+1}"><h2>${t.t}</h2><p>${t.d} <b>${t.m.filter(i=>S.stars[i]).length} of ${t.m.length} done</b></p><div class="map">${t.m.map(tile).join('')}${t.pg?'<button data-pg><span class="pic">🎾</span><h3>Dog playground</h3><span style="font-size:16px">Make your own tricks</span></button>':''}<button data-dr="${k}"><span class="pic">🖍️</span><h3>Draw it</h3><span style="font-size:16px">Ideas for this topic</span></button></div></section>`).join('')}
+ <section class="topic"><h2>Check</h2><p>11 questions, from every topic.</p><div class="map"><button class="quiz" data-q><span class="pic">🏆</span><h3>Show what you know</h3><span class="stars">${S.quiz?`Last score ${S.quiz.s} of 11`:'Take the quiz'}</span></button></div></section></div></section>
+ <section class="adult wrap" id="grown-ups"><h2>For grown-ups</h2><p>Each mission teaches one computing point from the school list. Do one topic at a time, with one or two missions a day, and sit nearby. Afterwards, ask the question below. If the answer is a full sentence, that point is learned. Stars and drawings are kept only in this browser, on this device.</p>${TOPICS.map(t=>`<h3 style="font-size:23px;margin:22px 0 10px">${t.t}</h3><ol>${t.m.map(i=>{const m=M[i];return `<li><h3>${m.t}</h3><b>School topic:</b> ${m.p}<br><b>Ask:</b> ${m.ask}<br><b>Listen for:</b> “${m.say}”${m.link?`<br><b>Then try the real tool:</b> <a href="${m.link[1]}" target="_blank" rel="noopener">${m.link[0]}</a>`:''}</li>`}).join('')}</ol>`).join('')}</section>`;
+ $('#play').onclick=()=>go(all?'quiz':'mission-'+(nx+1));$$('[data-m]').forEach(b=>b.onclick=()=>go('mission-'+(+b.dataset.m+1)));$('[data-q]').onclick=()=>go('quiz');$('[data-pg]').onclick=()=>go('playground');
+ $$('[data-top]').forEach(b=>b.onclick=()=>$('#topic-'+(+b.dataset.top+1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));$$('[data-dr]').forEach(b=>b.onclick=()=>openBoard(+b.dataset.dr))}
+function mission(i){const m=M[i],after=ORDER[ORDER.indexOf(i)+1];let k=0;mistakes=0;
+ app.innerHTML=`<div class="wrap"><p><b>${TOPICS.find(t=>t.m.includes(i)).t}</b></p><h1 style="font-size:clamp(30px,6vw,44px)">${m.t}</h1><p class="sch" style="margin-top:6px"><b>School topic:</b> ${m.p}</p><p class="teach">${m.teach}</p><button id="read">Read it to me</button><div class="stage"></div></div>`;
+ const read=()=>say(m.teach+' '+($('.stage .task')?.textContent||''));$('#read').onclick=read;
+ const run=()=>{const old=$('.stage'),el=old.cloneNode(false);old.replaceWith(el);if(k<m.stages.length){const s=m.stages[k++];E[s.k](s,el,run);k===1?read():say($('.task',el).textContent);if(k>1)el.scrollIntoView({block:'start'})}
+  else{const st=mistakes===0?3:mistakes<4?2:1;S.stars[i]=Math.max(S.stars[i]||0,st);save();const last=after===undefined;
+   el.innerHTML=`<div class="scene wag">${dog({say:'Hooray!'})}</div><h2>You won <span class="stars" style="font-size:34px" aria-label="${st} stars">${star(st)}</span></h2><p class="teach">Now say it out loud: <b>“${m.say}”</b></p><div class="row l"><button class="go" id="nx">${last?'Take the quiz':'Next mission'}</button><button id="ag">Play again</button>${i?'':'<button id="pg">Dog playground</button>'}</div>`;if(!i)$('#pg').onclick=()=>go('playground');
+   say('Well done! Now say it out loud: '+m.say);$('#nx').onclick=()=>go(last?'quiz':'mission-'+(after+1));$('#ag').onclick=()=>{mission(i);top0()};el.scrollIntoView({block:'start'})}};run()}
+function playground(){app.innerHTML='<div class="wrap"><h1 style="font-size:clamp(30px,6vw,44px)">Dog playground</h1><p class="teach">Make up your own tricks. Write three programs, with up to 10 steps each. If the “together” program is empty, Touch + clap runs the other two at the same time.</p><div class="stage"></div></div>';E.prog({task:'What will your dog do?'},$('.stage'));say('Make up your own tricks!')}
+function quiz(){const qs=shuf(Q.map((p,i)=>({i,q:p[Math.random()*2|0]})));let k=0;const wrong=[];
+ app.innerHTML='<div class="wrap"><h1 style="font-size:clamp(30px,6vw,44px)">Show what you know</h1><div class="stage"></div></div>';const el=$('.stage');
+ const ask=()=>{if(k===11){S.quiz={s:11-wrong.length,w:wrong};save();const r=11-wrong.length;el.innerHTML=`<div class="scene wag">${dog({say:r>8?'Hooray!':'Good try!'})}</div><h2>You got ${r} of 11</h2><div style="margin:12px 0">${TOPICS.map(t=>{const g=t.m.filter(i=>!wrong.includes(i)).length;return `<div class="vote" style="grid-template-columns:116px minmax(0,1fr) auto;margin-bottom:8px"><span>${t.t}</span><div class="bar"><i style="width:${100*g/t.m.length}%"></i></div><b>${g} of ${t.m.length}</b></div>`}).join('')}</div>${wrong.length?`<p class="teach">Practise these again:</p><div class="row l">${wrong.map(i=>`<button data-m="${i}">${M[i].pic} ${M[i].t}<span class="sch" style="display:block">${M[i].p}</span></button>`).join('')}</div>`:'<p class="teach">You know the whole list!</p>'}<button class="go" id="ag" style="margin-top:14px">New quiz</button>`;$$('[data-m]',el).forEach(b=>b.onclick=()=>go('mission-'+(+b.dataset.m+1)));$('#ag').onclick=quiz;say(`You got ${r} of 11.`);return}
+  const {i,q}=qs[k],o=shuf([1,2,3]);el.innerHTML=`<p>Question ${k+1} of 11</p>`+task(q[0])+`<div class="bins">${o.map(n=>`<button data-n="${n}">${q[n]}</button>`).join('')}</div>`+FB;const read=()=>say(q[0]+' '+o.map(n=>q[n]).join(', or, '));read();
+  $$('[data-n]',el).forEach(b=>b.onclick=()=>{k++;const ok=b.dataset.n==='1';if(!ok)wrong.push(i);next(el,ask,'Yes!');if(!ok)fb(el,'The answer is: '+q[1]+'.',false)})};ask()}
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+function route(){if(D.open)D.close();try{speechSynthesis.cancel()}catch(e){}const h=location.hash.slice(1),m=/^mission-(\d+)$/.exec(h);$('#home').style.visibility=h&&h!=='missions'&&h!=='grown-ups'?'visible':'hidden';
+ if(m&&M[m[1]-1])mission(m[1]-1);else if(h==='quiz')quiz();else if(h==='playground')playground();else home();top0();if(h==='grown-ups')$('#grown-ups').scrollIntoView()}
+/* drawing board: a dialog over any screen, so a mission stays where it was */
+const D=$('#board'),cv=$('#cv'),cx=cv.getContext('2d',{willReadFrequently:true}),COL=[['Black','#1b2b2d'],['Red','#d93a26'],['Orange','#f28c1e'],['Yellow','#ffcf33'],['Green','#2f9e44'],['Blue','#1c7ed6'],['Purple','#7b3fb5'],['Pink','#f27ba5'],['Brown','#7a4a21']],SIZE=[['Thin',6],['Medium',16],['Thick',36]],ST=['🐕','🦴','🌳','🏠','🐟','⭐'];
+let col=COL[0][1],size=16,rub=false,stamp='',hist=[],pid=null,px,py,drawn=false,dt=null,ideaN=0;
+const paper=()=>{cx.globalAlpha=1;cx.fillStyle='#fff';cx.fillRect(0,0,1000,680)};paper();
+const keep=()=>{try{localStorage.setItem('rds-draw',cv.toDataURL('image/png'))}catch(e){}};
+const snap=()=>{hist.push(cx.getImageData(0,0,1000,680));if(hist.length>12)hist.shift();tools()};
+try{const u=localStorage.getItem('rds-draw');if(u){const im=new Image;im.onload=()=>{if(!drawn)cx.drawImage(im,0,0)};im.src=u}}catch(e){}
+function tools(){$$('#cols button').forEach((b,i)=>{const o=!rub&&!stamp&&COL[i][1]===col;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+ $$('#sizes button').forEach(b=>{const o=b.id==='rub'?rub:!stamp&&+b.dataset.s===size;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+ $$('#stamps button').forEach((b,i)=>{const o=ST[i]===stamp;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('#dundo').disabled=!hist.length}
+$('#cols').innerHTML=COL.map(([n,c])=>`<button class="sw" style="--c:${c};background:${c}" aria-label="${n}" data-c="${c}"></button>`).join('');
+$('#sizes').innerHTML=SIZE.map(([n,z])=>`<button data-s="${z}">${n}</button>`).join('')+'<button id="rub">Rubber</button>';
+$('#stamps').innerHTML=ST.map((x,i)=>`<button class="stamp" aria-label="${['Dog','Bone','Tree','House','Fish','Star'][i]} stamp">${x}</button>`).join('');
+$$('#cols button').forEach(b=>b.onclick=()=>{col=b.dataset.c;rub=false;stamp='';tools()});
+$$('#sizes button').forEach(b=>b.onclick=()=>{if(b.id==='rub')rub=true;else size=+b.dataset.s;stamp='';tools()});
+$$('#stamps button').forEach((b,i)=>b.onclick=()=>{stamp=ST[i];rub=false;tools()});tools();
+const at=e=>{const b=cv.getBoundingClientRect(),w=cv.clientLeft;return [(e.clientX-b.left-w)*1000/cv.clientWidth,(e.clientY-b.top-w)*680/cv.clientHeight]};
+const line=(x,y)=>{cx.strokeStyle=rub?'#fff':col;cx.lineWidth=rub?Math.max(size*2,28):size;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(px,py);cx.lineTo(x,y);cx.stroke();px=x;py=y};
+cv.onpointerdown=e=>{if(pid!==null||e.button)return;e.preventDefault();drawn=true;snap();[px,py]=at(e);if(stamp){cx.font='110px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#000';cx.fillText(stamp,px,py);keep();return}pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(_){}line(px+.1,py)};
+cv.onpointermove=e=>{if(e.pointerId!==pid)return;const l=e.getCoalescedEvents?.()||[];(l.length?l:[e]).forEach(v=>line(...at(v)))};
+cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===pid){pid=null;keep()}};
+$('#dundo').onclick=()=>{const h=hist.pop();if(h){cx.putImageData(h,0,0);keep()}tools()};
+$('#dclear').onclick=()=>{drawn=true;snap();paper();keep();$('#dmsg').textContent='New paper! Tap Undo to get your picture back.'};
+const idea=()=>{const l=dt===null?TOPICS.flatMap(t=>t.draw):TOPICS[dt].draw,t=l[ideaN++%l.length];$('#idea').textContent=t;say(t)};$('#didea').onclick=idea;
+function openBoard(t=null){dt=t;ideaN=0;$('#dmsg').textContent='';D.showModal();if(t===null)$('#idea').textContent='Draw anything you like!';else idea()}
+$('#draw').onclick=()=>{const m=/^#mission-(\d+)$/.exec(location.hash);openBoard();if(m)dt=TOPICS.findIndex(t=>t.m.includes(m[1]-1))};$('#dclose').onclick=()=>D.close();D.onclose=()=>{pid=null;try{speechSynthesis.cancel()}catch(e){}};
+/* saving: inside claude.ai the page uses its downloads feature; anywhere else it uses a normal download */
+let dl=null;if(self!==top||window.claude)$('#dsave').hidden=true;
+try{window.claude?.use?.('downloads').then(x=>{dl=x;if(x)$('#dsave').hidden=false}).catch(()=>{})}catch(e){}
+$('#dsave').onclick=()=>cv.toBlob(async b=>{const d=new Date,p=n=>String(n).padStart(2,'0'),f=`my-drawing-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.png`;try{if(dl)await dl.save({filename:f,data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}$('#dmsg').textContent='Your picture is ready to keep.'}catch(e){$('#dmsg').textContent='The picture was not saved. You can try again.'}});
+const vb=()=>{const b=$('#voice');b.textContent=S.voice?'Voice on':'Voice off';b.setAttribute('aria-pressed',S.voice)};
+$('#voice').onclick=()=>{S.voice=!S.voice;save();vb();say('Voice on')};$('#home').onclick=()=>go('missions');
+addEventListener('hashchange',route);vb();route();
+}
+</script></body></html>
